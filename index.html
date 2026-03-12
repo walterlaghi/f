@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thornhold — Dark Kingdom Roguelite</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✠</div>
+        <div>
+          <h1>THORNHOLD</h1>
+          <p>dark kingdom deck-builder</p>
+        </div>
+      </div>
+      <div class="year-box">
+        <span class="small-label">Anno</span>
+        <strong id="yearLabel">1</strong>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="game-panel">
+        <canvas id="gameCanvas" width="1280" height="760"></canvas>
+
+        <div class="floating-hint" id="hintBox">
+          Piazza una carta sulla griglia per far crescere Thornhold.
+        </div>
+
+        <div class="bottom-ui">
+          <div class="resources" id="resourcesBar"></div>
+          <div class="log-panel">
+            <div class="panel-title">Cronaca</div>
+            <div id="logFeed" class="log-feed"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="panel deck-panel">
+          <div class="panel-title">Carte in mano</div>
+          <div id="hand" class="hand"></div>
+          <button id="endTurnBtn" class="primary-btn">Fine Anno</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Regno</div>
+          <div class="stats-grid" id="kingdomStats"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Selezione</div>
+          <div id="selectionInfo" class="selection-info">Nessuna casella selezionata.</div>
+        </div>
+
+        <div class="panel controls-panel">
+          <div class="panel-title">Comandi</div>
+          <ul>
+            <li>Tocca una carta, poi una casella libera.</li>
+            <li>Le carte costano oro.</li>
+            <li>Il cibo tiene vivo il regno.</li>
+            <li>La difesa respinge le incursioni.</li>
+            <li>La stabilità impedisce il collasso.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h2 id="overlayTitle">La run è finita</h2>
+      <p id="overlayText"></p>
+      <button id="restartBtn" class="primary-btn">Nuova Run</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
